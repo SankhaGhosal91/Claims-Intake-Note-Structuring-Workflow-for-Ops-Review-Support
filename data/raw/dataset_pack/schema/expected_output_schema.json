@@ -1,0 +1,26 @@
+{
+  "claim_note_id": "string",
+  "detected_claim_category": "string",
+  "short_incident_summary": "string, 1-3 sentences",
+  "extracted_key_fields": {
+    "policy_reference": "string or missing",
+    "claimant_reference": "string or missing",
+    "incident_date": "string or missing/invalid",
+    "received_date": "string",
+    "location": "string or missing",
+    "amount_or_estimate": "string or missing",
+    "source_channel": "string"
+  },
+  "supporting_document_mentions": [
+    "string"
+  ],
+  "missing_information_flags": [
+    "string"
+  ],
+  "urgency_indicator": "Low | Normal | Urgent | Unknown",
+  "recommended_reviewer_queue": "string",
+  "confidence_level": "High | Medium | Low",
+  "manual_review_required": "Yes | No",
+  "reviewer_handoff_note": "string, concise business-style note",
+  "source_grounding_note": "string explaining which parts came from the note versus generated summary"
+}

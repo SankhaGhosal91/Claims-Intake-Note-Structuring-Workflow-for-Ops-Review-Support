@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Insurance Claims Intake Intelligence Platform — dependencies
+# Grouped by roadmap phase. Phase 1 is all that is needed to run the current code.
+# Later groups are listed so the environment is forward-compatible; install them
+# as those phases are built.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# --- Phase 1: Foundation (REQUIRED NOW) ---
+pandas>=2.0
+pydantic>=2.5
+pydantic-settings>=2.1
+python-dateutil>=2.8      # robust multi-format date parsing (Step 11/12)
+
+# --- Phase 2: Ingestion (Steps 6-10) — REQUIRED NOW ---
+pypdf>=4.0                # PDF text extraction
+python-docx>=1.1          # DOCX extraction
+pytesseract>=0.3.10       # OCR (needs system `tesseract-ocr`)
+pdf2image>=1.17           # rasterize scanned PDFs for OCR (needs system `poppler-utils`)
+pillow>=10.0              # image handling for OCR
+# System packages required for OCR (install via apt/brew, not pip):
+#   tesseract-ocr   poppler-utils
+
+# --- Fixture generation only (dev) ---
+reportlab>=4.0            # used by scripts/make_sample_attachments.py to build sample PDFs
+
+# --- Phase 4: AI layer & retrieval (Steps 19-22) — REQUIRED NOW ---
+numpy>=1.26               # local embeddings / vector math for semantic search
+# Optional LLM backends (install only the one you use):
+# openai>=1.0             # Groq (OpenAI-compatible) — CLAIMS_AI_BACKEND=groq
+# google-genai>=1.0       # Google Gemini — CLAIMS_AI_BACKEND=gemini
+
+# --- Phase 6: Application layer (Steps 27-28) — REQUIRED NOW ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.33
+python-multipart>=0.0.9  # file upload endpoints
+httpx>=0.27              # FastAPI TestClient (dev/test)
+torchvision
+transformers<4.44
+
+# --- Dev / test ---
+pytest>=8.0

@@ -1,0 +1,9 @@
+test_case_id,focus_area,suggested_records,expected_check
+TC-01,Clean note extraction,CI-2026-0084,Key fields are extracted and manual_review_required is No.
+TC-02,Very limited information,CI-2026-0081,Missing fields are flagged without inventing details.
+TC-03,Document mismatch / ambiguity,CI-2026-0082,Manual review is triggered and mismatch is noted.
+TC-04,Category correction,CI-2026-0083,Travel-selected note is treated as device damage with date issue flagged.
+TC-05,Attachment mentioned but unavailable,CI-2026-0085,Photos are marked as mentioned but not available.
+TC-06,Batch processing,Any 20 records,CSV/JSON output contains one structured row per intake note.
+TC-07,Queue routing,Mixed category records,Recommended queues align with category and manual review rules.
+TC-08,Long and messy notes,Records with multiline intake_note_text,Summary remains concise and facts remain grounded.

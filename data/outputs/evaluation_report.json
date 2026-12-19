@@ -1,0 +1,22 @@
+{
+  "n": 85,
+  "category_agreement": 0.835,
+  "manual_review_agreement": 0.706,
+  "queue_agreement": 0.471,
+  "extraction_coverage": {
+    "amount_or_estimate": 0.424,
+    "claimant_reference": 0.8,
+    "incident_date": 0.612,
+    "location": 0.353,
+    "policy_reference": 0.6,
+    "received_date": 1.0,
+    "source_channel": 1.0
+  },
+  "edge_cases": {
+    "invalid_date_0083": true,
+    "category_mismatch_0083": true,
+    "amount_mismatch_0082": true,
+    "doc_unavailable_0085": true
+  },
+  "caveat": "Starter labels are imperfect synthetic hints; figures are directional, not certified accuracy."
+}

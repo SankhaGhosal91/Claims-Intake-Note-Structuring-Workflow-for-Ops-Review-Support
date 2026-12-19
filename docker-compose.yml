@@ -1,0 +1,24 @@
+# Run the API and the reviewer portal together, sharing one data volume.
+services:
+  api:
+    build: .
+    command: sh -c "python scripts/setup_all.py && python scripts/process.py && uvicorn claims_intake.api:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    environment:
+      - CLAIMS_AI_BACKEND=${CLAIMS_AI_BACKEND:-template}
+      - CLAIMS_GROQ_API_KEY=${CLAIMS_GROQ_API_KEY:-}
+      - CLAIMS_API_KEY=${CLAIMS_API_KEY:-}          # set to require X-API-Key
+    volumes: ["claims_data:/app/data"]
+
+  portal:
+    build: .
+    command: streamlit run src/claims_intake/portal/app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    environment:
+      - CLAIMS_AI_BACKEND=${CLAIMS_AI_BACKEND:-template}
+      - CLAIMS_GROQ_API_KEY=${CLAIMS_GROQ_API_KEY:-}
+    volumes: ["claims_data:/app/data"]
+    depends_on: [api]
+
+volumes:
+  claims_data:
